@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faso Cowork · Espace de coworking</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf9f6;
+            color: #1e1e2a;
+            transition: background 0.3s, color 0.3s;
+            line-height: 1.5;
+        }
+
+        /* thème sombre */
+        body.dark {
+            background: #18181f;
+            color: #eaeef2;
+        }
+
+        body.dark .card,
+        body.dark .faq-item,
+        body.dark .gallery-card,
+        body.dark .service-card,
+        body.dark .equip-card,
+        body.dark .tarif-card {
+            background: #252531;
+            color: #eaeef2;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+
+        body.dark .navbar {
+            background: #1f1f2b;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+
+        body.dark .btn-primary {
+            background: #f5b041;
+            color: #1e1e2a;
+        }
+
+        body.dark .btn-primary:hover {
+            background: #f39c12;
+        }
+
+        body.dark footer {
+            background: #1a1a26;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            transition: background 0.3s, box-shadow 0.3s;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            backdrop-filter: blur(2px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #e67e22;
+        }
+        .logo i {
+            margin-right: 6px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid #ccc;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f0f0;
+            transition: 0.2s;
+        }
+
+        body.dark .theme-toggle {
+            background: #2f2f3f;
+            border-color: #4a4a5e;
+            color: #f0f0f0;
+        }
+
+        .theme-toggle i {
+            font-size: 1.1rem;
+        }
+
+        /* sections */
+        section {
+            padding: 60px 0 40px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h2 i {
+            color: #e67e22;
+        }
+
+        .section-sub {
+            color: #5f5f77;
+            margin-top: -0.5rem;
+            margin-bottom: 2rem;
+        }
+        body.dark .section-sub {
+            color: #b0b0c8;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+        }
+
+        .tarif-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 22px 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+
+        .tarif-card h4 {
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+
+        .tarif-card .prix {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #e67e22;
+            margin: 12px 0;
+        }
+
+        .badge {
+            background: #e67e22;
+            color: white;
+            border-radius: 40px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #e67e22;
+            border: none;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #d35400;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e67e22;
+            color: #e67e22;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #e67e22;
+            color: white;
+        }
+
+        /* horaires */
+        .horaire-list {
+            list-style: none;
+            font-size: 1.05rem;
+        }
+        .horaire-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eaeaf0;
+        }
+        body.dark .horaire-list li {
+            border-bottom-color: #35354a;
+        }
+
+        /* galerie */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+            transition: 0.2s;
+            aspect-ratio: 1/0.9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #e67e22;
+            background: #f4f2ee;
+        }
+
+        body.dark .gallery-card {
+            background: #2b2b3b;
+        }
+        .gallery-card i {
+            font-size: 3.6rem;
+            margin-bottom: 8px;
+        }
+        .gallery-card span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: #fff;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.2s;
+            opacity: 0;
+            color: #3d3d55;
+            margin-top: 6px;
+        }
+
+        body.dark .faq-answer {
+            color: #c8c8dd;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            opacity: 1;
+        }
+
+        .faq-item.open i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        /* formulaire */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 40px;
+            border: 1px solid #d0d0dd;
+            background: #fff;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+
+        body.dark input, body.dark select {
+            background: #2c2c3e;
+            border-color: #44445a;
+            color: #eaeef2;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #e67e22;
+            border-color: transparent;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .calculateur-result {
+            background: #f0ede8;
+            padding: 14px 20px;
+            border-radius: 40px;
+            margin: 18px 0;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        body.dark .calculateur-result {
+            background: #2f2f42;
+        }
+
+        .footer {
+            background: #f0ede8;
+            padding: 32px 0;
+            margin-top: 40px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        body.dark .footer {
+            background: #1a1a26;
+        }
+
+        .flex-center {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* petits ajustements */
+        .icon-lg {
+            font-size: 2.2rem;
+            color: #e67e22;
+        }
+
+        .mt-2 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .text-center { text-align: center; }
+        .gap-2 { gap: 8px; }
+
+        @media (max-width: 600px) {
+            .row-2 {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-wrap: wrap;
+            }
+            .nav-actions {
+                width: 100%;
+                justify-content: flex-start;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo"><i class="fas fa-cubes"></i> Faso Cowork</div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> Thème</button>
+                <a href="#reservation" class="btn-primary" style="padding:8px 20px; text-decoration:none;">Réserver</a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="container">
+        <!-- Espaces / café -->
+        <section id="espaces">
+            <h2><i class="fas fa-mug-saucer"></i> Espace café & salle</h2>
+            <p class="section-sub">Un cadre chaleureux pour travailler, échanger et déguster.</p>
+            <div class="grid-2col">
+                <div class="card"><i class="fas fa-couch icon-lg"></i> <h3>Salon détente</h3><p>Canapés, fauteuils, lumière naturelle. Idéal pour le télétravail ou les pauses.</p></div>
+                <div class="card"><i class="fas fa-people-group icon-lg"></i> <h3>Salle de réunion</h3><p>Équipée d’un écran 75”, visio-conférence et tableau blanc. Capacité 12 pers.</p></div>
+                <div class="card"><i class="fas fa-plug icon-lg"></i> <h3>Postes de travail</h3><p>Bureaux avec prise USB-C, casiers sécurisés et connexion fibre 1 Gbps.</p></div>
+                <div class="card"><i class="fas fa-utensils icon-lg"></i> <h3>Cafétéria</h3><p>Espace repas avec micro-ondes, frigo, et distributeur d’eau fraîche.</p></div>
+            </div>
+        </section>
+
+        <!-- Tarifs repas & café -->
+        <section id="tarifs">
+            <h2><i class="fas fa-tags"></i> Tarifs repas & café</h2>
+            <div class="grid-2col">
+                <div class="tarif-card"><h4>☕ Café & thé</h4><div class="prix">2 500 F CFA</div><span class="badge">illimité</span><p class="mt-2">Boissons chaudes à volonté + biscuit</p></div>
+                <div class="tarif-card"><h4>🥐 Petit-déjeuner</h4><div class="prix">4 500 F CFA</div><span class="badge">formule</span><p class="mt-2">Café, jus, viennoiserie, fruit</p></div>
+                <div class="tarif-card"><h4>🍽️ Déjeuner</h4><div class="prix">7 000 F CFA</div><span class="badge">plat + boisson</span><p class="mt-2">Plat chaud, salade, dessert du jour</p></div>
+                <div class="tarif-card"><h4>🥗 Snack & salade</h4><div class="prix">3 500 F CFA</div><span class="badge">sur place</span><p class="mt-2">Wrap, salade composée ou quiche</p></div>
+            </div>
+        </section>
+
+        <!-- Équipements -->
+        <section id="equipements">
+            <h2><i class="fas fa-microchip"></i> Équipements disponibles</h2>
+            <div class="grid-2col">
+                <div class="equip-card card"><i class="fas fa-wifi"></i> <strong>Wi-Fi 6</strong> – 1 Gbps symétrique</div>
+                <div class="equip-card card"><i class="fas fa-print"></i> <strong>Imprimante / scanner</strong> – noir & couleur</div>
+                <div class="equip-card card"><i class="fas fa-desktop"></i> <strong>PC & Mac</strong> – en location à l’heure</div>
+                <div class="equip-card card"><i class="fas fa-lock"></i> <strong>Casiers sécurisés</strong> – code personnel</div>
+                <div class="equip-card card"><i class="fas fa-tv"></i> <strong>Écran 4K</strong> – pour présentations</div>
+                <div class="equip-card card"><i class="fas fa-phone"></i> <strong>Cabine téléphonique</strong> – insonorisée</div>
+            </div>
+        </section>
+
+        <!-- Horaires -->
+        <section id="horaires">
+            <h2><i class="fas fa-clock"></i> Horaires d'ouverture</h2>
+            <div class="card" style="max-width:500px;">
+                <ul class="horaire-list">
+                    <li><span>Lundi – Vendredi</span> <span>07:00 – 22:00</span></li>
+                    <li><span>Samedi</span> <span>08:00 – 20:00</span></li>
+                    <li><span>Dimanche & fériés</span> <span>09:00 – 17:00</span></li>
+                    <li><span>Accès 24/7</span> <span>sur abonnement</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services">
+            <h2><i class="fas fa-concierge-bell"></i> Nos services</h2>
+            <div class="grid-2col">
+                <div class="service-card card"><i class="fas fa-envelope"></i> <strong>Réception courrier</strong> – gestion du courrier professionnel</div>
+                <div class="service-card card"><i class="fas fa-hand-sparkles"></i> <strong>Ménage quotidien</strong> – espaces nettoyés chaque soir</div>
+                <div class="service-card card"><i class="fas fa-coffee"></i> <strong>Café & snacks</strong> – inclus dans les formules</div>
+                <div class="service-card card"><i class="fas fa-calendar-check"></i> <strong>Assistance événementielle</strong> – organisation de meetups</div>
+            </div>
+        </section>
+
+        <!-- Galerie -->
+        <section id="galerie">
+            <h2><i class="fas fa-images"></i> Galerie</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card"><i class="fas fa-couch"></i><span>Salon</span></div>
+                <div class="gallery-card"><i class="fas fa-chair"></i><span>Bureau</span></div>
+                <div class="gallery-card"><i class="fas fa-mug-hot"></i><span>Café</span></div>
+                <div class="gallery-card"><i class="fas fa-tv"></i><span>Salle réunion</span></div>
+                <div class="gallery-card"><i class="fas fa-print"></i><span>Imprimante</span></div>
+                <div class="gallery-card"><i class="fas fa-wifi"></i><span>Fibre</span></div>
+            </div>
+        </section>
+
+        <!-- Formulaire de réservation + calculateur -->
+        <section id="reservation">
+            <h2><i class="fas fa-calendar-plus"></i> Réserver un espace</h2>
+            <div class="card" style="max-width:720px;">
+                <form id="reservationForm">
+                    <div class="row-2">
+                        <div class="form-group"><label>Nom complet</label><input type="text" id="nom" placeholder="Votre nom" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="email@exemple.com" required></div>
+                    </div>
+                    <div class="row-2">
+                        <div class="form-group"><label>Espace</label>
+                            <select id="espaceSelect">
+                                <option value="salle_reunion">Salle réunion</option>
+                                <option value="bureau">Bureau individuel</option>
+                                <option value="open_space">Open space</option>
+                                <option value="cafe">Espace café</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Durée (heures)</label>
+                            <select id="dureeSelect">
+                                <option value="1">1 heure</option>
+                                <option value="2">2 heures</option>
+                                <option value="4">4 heures</option>
+                                <option value="8">8 heures (journée)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Date</label><input type="date" id="dateReservation" required></div>
+                    
+                    <div class="flex-center" style="justify-content:space-between; flex-wrap:wrap;">
+                        <button type="button" class="btn-primary" id="calculerBtn"><i class="fas fa-calculator"></i> Calculer le prix</button>
+                        <div class="calculateur-result" id="resultatCalcul">0 F CFA</div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:16px;"><i class="fas fa-check"></i> Réserver</button>
+                </form>
+                <div id="reservationMessage" style="margin-top:16px; font-weight:500;"></div>
+            </div>
+        </section>
+
+        <!-- FAQ interactive -->
+        <section id="faq">
+            <h2><i class="fas fa-circle-question"></i> FAQ</h2>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question"><span>❓ Quels sont les modes de paiement ?</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Nous acceptons les cartes bancaires, Mobile Money (Orange Money, Moov) et les virements.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question"><span>❓ Puis-je venir avec mon ordinateur ?</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Bien sûr ! Tous nos espaces sont équipés de prises électriques et USB-C.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question"><span>❓ Y a-t-il un parking ?</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Oui, un parking sécurisé est disponible gratuitement pour les membres.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question"><span>❓ Peut-on organiser un événement ?</span> <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Absolument, contactez-nous pour réserver la salle et bénéficier d’un forfait événementiel.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-cubes"></i> Faso Cowork · Ouagadougou, Burkina Faso</p>
+            <p style="opacity:0.7; font-size:0.9rem;">© 2026 – Espace de coworking vibrant & inclusif</p>
+        </div>
+    </footer>
+
+    <script>
+        // Thème
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark')) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        });
+
+        // FAQ toggle
+        function toggleFaq(el) {
+            el.classList.toggle('open');
+        }
+
+        // Calculateur de réservation (simulation)
+        const calculerBtn = document.getElementById('calculerBtn');
+        const resultatDiv = document.getElementById('resultatCalcul');
+        const espaceSelect = document.getElementById('espaceSelect');
+        const dureeSelect = document.getElementById('dureeSelect');
+
+        function calculerPrix() {
+            const base = { salle_reunion: 6000, bureau: 3500, open_space: 2500, cafe: 2000 };
+            const espace = espaceSelect.value;
+            const heures = parseInt(dureeSelect.value);
+            const prixBase = base[espace] || 3000;
+            const total = prixBase * heures;
+            resultatDiv.textContent = total + ' F CFA';
+        }
+
+        calculerBtn.addEventListener('click', calculerPrix);
+        // calcul auto au changement
+        espaceSelect.addEventListener('change', calculerPrix);
+        dureeSelect.addEventListener('change', calculerPrix);
+        // initial
+        calculerPrix();
+
+        // Formulaire réservation (simulation)
+        const reservationForm = document.getElementById('reservationForm');
+        const msg = document.getElementById('reservationMessage');
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nom = document.getElementById('nom').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const date = document.getElementById('dateReservation').value;
+            if (!nom || !email || !date) {
+                msg.innerHTML = '<span style="color:#c0392b;">Veuillez remplir tous les champs.</span>';
+                return;
+            }
+            msg.innerHTML = `<span style="color:#27ae60;">✅ Réservation confirmée pour ${nom} (${email}) le ${date}.</span>`;
+            reservationForm.reset();
+            // remet à zéro le calcul
+            calculerPrix();
+        });
+    </script>
+</body>
+</html>
